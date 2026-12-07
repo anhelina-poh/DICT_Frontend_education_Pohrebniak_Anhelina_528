@@ -1,24 +1,36 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Тема оформлення (синхронізація між сторінками в межах сесії)
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
+/* global $ */
+$(function () {
+    // 1. Бургер-меню: методи on() та toggleClass()
+    const $burgerBtn = $('#burger-btn');
+    const $mainMenu = $('#main-menu');
 
-    const currentSavedTheme = sessionStorage.getItem('site_theme') || 'dark';
-    htmlElement.setAttribute('data-theme', currentSavedTheme);
+    $burgerBtn.on('click', function () {
+        $mainMenu.toggleClass('show');
+    });
 
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            htmlElement.setAttribute('data-theme', newTheme);
-            sessionStorage.setItem('site_theme', newTheme);
-        });
-    }
+    $mainMenu.find('.menu-link').on('click', function () {
+        $mainMenu.removeClass('show');
+    });
+
+    // 2. Перемикач теми (синхронізація в межах сесії)
+    const $html = $('html');
+    const $themeToggleBtn = $('#theme-toggle');
+
+    const savedTheme = sessionStorage.getItem('site_theme') || 'dark';
+    $html.attr('data-theme', savedTheme);
+
+    $themeToggleBtn.on('click', function () {
+        const currentTheme = $html.attr('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        $html.attr('data-theme', newTheme);
+        sessionStorage.setItem('site_theme', newTheme);
+    });
 
     // noinspection SpellCheckingInspection
-    // Словник перекладу
+    // Словник локалізації (UA / EN)
     const translations = {
         uk: {
+            menu_btn: "Меню",
             nav_specialties: "СПЕЦІАЛЬНОСТІ",
             nav_curriculum: "ОСВІТНЯ ПРОГРАМА",
             nav_science: "НАУКА",
@@ -83,8 +95,16 @@ document.addEventListener('DOMContentLoaded', () => {
             ph_fourth: "Наприклад: Англійська мова — 185",
             ph_interests: "Опишіть ваші інтереси у сфері IT...",
             news_title: "Новини",
-            news_item: "Відбулась зустріч студентів факультету радіоелектроніки та інфокомунікацій з представниками провідних IT-компаній регіону.",
-            news_date: "07 січня 2026",
+            news_item_1: "Відбулась зустріч студентів факультету радіоелектроніки та інфокомунікацій з представниками провідних IT-компаній регіону.",
+            news_date_1: "07 січня 2026",
+            news_item_2: "Студенти кафедри ІКТ здобули призові місця на всеукраїнському хакатоні з мережевої безпеки та хмарних технологій.",
+            news_date_2: "14 лютого 2026",
+            news_item_3: "Відкрито набір на безоплатні підготовчі курси з програмування на Python та DevOps-практик для абітурієнтів ХАІ.",
+            news_date_3: "03 березня 2026",
+            news_item_4: "Кафедра №504 оновила лабораторну базу сучасним мережевим обладнанням та серверами для практичних занять.",
+            news_date_4: "25 березня 2026",
+            news_item_5: "Запрошуємо на День відкритих дверей кафедри інформаційно-комунікаційних технологій в онлайн та офлайн форматах.",
+            news_date_5: "12 квітня 2026",
             news_btn: "БІЛЬШЕ НОВИН",
             grid_hero_title: "CSS Grid Layout",
             grid_hero_desc: "Двовимірна сіткова система компонування елементів на сторінці кафедри ІКТ ХАІ.",
@@ -107,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_addr: "61070, Харківська область, Харків, вул. Вадима Манька, 17<br>НАУ ім. М.Є. Жуковського \"ХАІ\"<br>Кафедра інформаційно-комунікаційних технологій №504"
         },
         en: {
+            menu_btn: "Menu",
             nav_specialties: "SPECIALTIES",
             nav_curriculum: "CURRICULUM",
             nav_science: "SCIENCE",
@@ -171,8 +192,16 @@ document.addEventListener('DOMContentLoaded', () => {
             ph_fourth: "For example: English — 185",
             ph_interests: "Describe your interests in IT...",
             news_title: "News",
-            news_item: "Meeting between students of the Radio Electronics and Infocommunications faculty and leading IT industry leaders.",
-            news_date: "07 January 2026",
+            news_item_1: "Meeting between students of the Radio Electronics and Infocommunications faculty and leading IT industry leaders.",
+            news_date_1: "07 January 2026",
+            news_item_2: "Students of the ICT Department won prizes at the national hackathon on network security and cloud technologies.",
+            news_date_2: "14 February 2026",
+            news_item_3: "Enrollment is open for free preparatory courses in Python programming and DevOps practices for KhAI applicants.",
+            news_date_3: "03 March 2026",
+            news_item_4: "Department №504 upgraded its laboratories with modern networking hardware and servers for practical training.",
+            news_date_4: "25 March 2026",
+            news_item_5: "Join the Open Day of the Department of Information and Communication Technologies in online and offline formats.",
+            news_date_5: "12 April 2026",
             news_btn: "MORE NEWS",
             grid_hero_title: "CSS Grid Layout",
             grid_hero_desc: "Two-dimensional grid-based layout system on the Department of ICT KhAI website.",
@@ -196,55 +225,110 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Перемикач мови
-    const langToggleBtn = document.getElementById('lang-toggle-btn');
-    const uaLabel = langToggleBtn ? langToggleBtn.querySelector('.lang-label.ua') : null;
-    const enLabel = langToggleBtn ? langToggleBtn.querySelector('.lang-label.en') : null;
+    // 3. Мовний перемикач: методи on(), removeClass(), addClass()
+    const $langSwitchBox = $('#lang-toggle-btn');
+    const $uaLabel = $('.lang-label.ua');
+    const $enLabel = $('.lang-label.en');
 
     let currentLang = sessionStorage.getItem('site_lang') || 'uk';
     applyLanguage(currentLang);
 
-    if (langToggleBtn) {
-        langToggleBtn.addEventListener('click', () => {
-            currentLang = currentLang === 'uk' ? 'en' : 'uk';
-            applyLanguage(currentLang);
-            sessionStorage.setItem('site_lang', currentLang);
-        });
-    }
+    $uaLabel.on('click', function (e) {
+        e.stopPropagation();
+        $enLabel.removeClass('is-active active');
+        $uaLabel.addClass('is-active active');
+        currentLang = 'uk';
+        sessionStorage.setItem('site_lang', currentLang);
+        applyLanguage(currentLang);
+    });
+
+    $enLabel.on('click', function (e) {
+        e.stopPropagation();
+        $uaLabel.removeClass('is-active active');
+        $enLabel.addClass('is-active active');
+        currentLang = 'en';
+        sessionStorage.setItem('site_lang', currentLang);
+        applyLanguage(currentLang);
+    });
+
+    $langSwitchBox.on('click', function () {
+        if (currentLang === 'uk') {
+            $uaLabel.removeClass('is-active active');
+            $enLabel.addClass('is-active active');
+            currentLang = 'en';
+        } else {
+            $enLabel.removeClass('is-active active');
+            $uaLabel.addClass('is-active active');
+            currentLang = 'uk';
+        }
+        sessionStorage.setItem('site_lang', currentLang);
+        applyLanguage(currentLang);
+    });
 
     function applyLanguage(lang) {
-        htmlElement.setAttribute('lang', lang);
+        $html.attr('lang', lang);
 
-        if (langToggleBtn) {
-            if (lang === 'uk') {
-                langToggleBtn.classList.remove('is-en');
-                if (uaLabel) uaLabel.classList.add('active');
-                if (enLabel) enLabel.classList.remove('active');
-            } else {
-                langToggleBtn.classList.add('is-en');
-                if (uaLabel) uaLabel.classList.remove('active');
-                if (enLabel) enLabel.classList.add('active');
-            }
+        if (lang === 'uk') {
+            $langSwitchBox.removeClass('is-en');
+            $enLabel.removeClass('is-active active');
+            $uaLabel.addClass('is-active active');
+        } else {
+            $langSwitchBox.addClass('is-en');
+            $uaLabel.removeClass('is-active active');
+            $enLabel.addClass('is-active active');
         }
 
-        const translatableElements = document.querySelectorAll('[data-i18n]');
-        translatableElements.forEach(el => {
-            const key = el.getAttribute('data-i18n');
+        $('[data-i18n]').each(function () {
+            const key = $(this).attr('data-i18n');
             if (translations[lang] && translations[lang][key]) {
                 if (translations[lang][key].includes('<br>')) {
-                    el.innerHTML = translations[lang][key];
+                    $(this).html(translations[lang][key]);
                 } else {
-                    el.textContent = translations[lang][key];
+                    $(this).text(translations[lang][key]);
                 }
             }
         });
 
-        const placeholderElements = document.querySelectorAll('[data-i18n-placeholder]');
-        placeholderElements.forEach(el => {
-            const key = el.getAttribute('data-i18n-placeholder');
+        $('[data-i18n-placeholder]').each(function () {
+            const key = $(this).attr('data-i18n-placeholder');
             if (translations[lang] && translations[lang][key]) {
-                el.setAttribute('placeholder', translations[lang][key]);
+                $(this).attr('placeholder', translations[lang][key]);
             }
+        });
+    }
+
+    // 4. Ініціалізація каруселі Slick Slider у секції #news
+    const $slickElement = $('#news .news-cards');
+    if ($slickElement.length) {
+        // noinspection JSUnresolvedReference
+        $slickElement.not('.slick-initialized').slick({
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            infinite: true,
+            speed: 500,
+            dots: true,
+            arrows: true,
+            autoplay: true,
+            autoplaySpeed: 3500,
+            centerMode: true,
+            centerPadding: '0',
+            cssEase: 'ease-in-out',
+            prevArrow: "<button type='button' class='slick-prev pull-left' aria-label='Previous arrow'>&#10094;</button>",
+            nextArrow: "<button type='button' class='slick-next pull-right' aria-label='Next arrow'>&#10095;</button>",
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: { slidesToShow: 3 }
+                },
+                {
+                    breakpoint: 992,
+                    settings: { slidesToShow: 2 }
+                },
+                {
+                    breakpoint: 576,
+                    settings: { slidesToShow: 1 }
+                }
+            ]
         });
     }
 });

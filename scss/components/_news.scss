@@ -1,20 +1,161 @@
+@use "../variables/fonts" as *;
 @use "../variables/colors" as *;
 
-// Розділ "Новини"
 #news {
-  .news-cards,
-  .news-list {
-    .news-card {
-      border-right: 1px solid var(--red-color);
+  position: relative;
 
-      &:last-child {
-        border-right: none;
-      }
+  h2 {
+    margin: 0 0 24px 0;
+  }
 
-      .content-wrapper,
-      .news-card-content {
-        padding: 10px;
+  .news-cards {
+    margin: 0 -10px 44px -10px;
+    padding: 0 42px;
+
+    .slick-track {
+      display: flex !important;
+    }
+
+    .slick-slide {
+      height: inherit !important;
+      padding: 0 10px;
+
+      > div {
+        height: 100%;
       }
     }
+
+    .news-card {
+      height: 100%;
+      min-height: 185px;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+
+      &:hover {
+        border-color: rgba(255, 59, 57, 0.6);
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--primary-text-color);
+      }
+
+      time {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--red-color);
+      }
+    }
+
+    // Єдині стримані стрілки навігації для темної та світлої тем
+    .slick-prev,
+    .slick-next {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50% !important;
+      background: rgba(128, 128, 128, 0.14) !important;
+      border: 1px solid rgba(128, 128, 128, 0.3) !important;
+      color: var(--primary-text-color) !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font-size: 15px !important;
+      line-height: 1 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 10;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+      &::before {
+        display: none !important;
+      }
+
+      &:hover,
+      &:focus {
+        background: rgba(255, 59, 57, 0.14) !important;
+        border-color: var(--red-color) !important;
+        color: var(--red-color) !important;
+        transform: translateY(-50%) !important;
+      }
+    }
+
+    .slick-prev {
+      left: 0;
+    }
+
+    .slick-next {
+      right: 0;
+    }
+
+    // Єдині точки навігації без фонових кнопок в обох темах
+    .slick-dots {
+      bottom: -32px;
+
+      li {
+        margin: 0 4px;
+        width: 14px;
+        height: 14px;
+
+        button {
+          width: 14px !important;
+          height: 14px !important;
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+
+          &::before {
+            width: 14px;
+            height: 14px;
+            line-height: 14px;
+            color: var(--grey-color) !important;
+            font-size: 9px;
+            opacity: 0.45;
+            transition: color 0.2s ease, opacity 0.2s ease;
+          }
+
+          &:hover::before {
+            opacity: 0.85;
+          }
+        }
+
+        &.slick-active button::before {
+          color: var(--red-color) !important;
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .news-video {
+    margin: 48px 0 24px 0;
+
+    video {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 14px;
+      display: block;
+    }
+  }
+}
+
+// Світла тема: оформлення лише самих карток новин
+[data-theme="light"] {
+  #news .news-cards .news-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
   }
 }
