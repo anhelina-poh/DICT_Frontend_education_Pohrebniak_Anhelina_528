@@ -9,7 +9,11 @@
     <script>
         document.documentElement.setAttribute('data-theme', sessionStorage.getItem('site_theme') || 'dark');
     </script>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
     <link rel="stylesheet" href="css/main.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 </head>
 
 <body>
@@ -64,11 +68,11 @@
 
             <!-- Перемикач мови -->
             <div class="lang-switch-box" id="lang-toggle-btn" title="Перемкнути мову">
-                <span class="lang-label ua active">UA</span>
+                <span class="lang-label ua is-active active" data-lang="uk">UA</span>
                 <div class="lang-slider">
                     <span class="lang-circle"></span>
                 </div>
-                <span class="lang-label en">EN</span>
+                <span class="lang-label en" data-lang="en">EN</span>
             </div>
         </div>
     </div>
@@ -174,6 +178,6 @@
     </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script type="text/javascript" src="js/main.js"></script>
 </body>
 </html>
